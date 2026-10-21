@@ -1,0 +1,28 @@
+{
+    "manifest_version": 3,
+    "name": "honors-contract",
+    "version": "1.0",
+    "permissions": ["publicSuffix"],
+
+    "description": "Display full URL and Google Safe Browsing results while hovering over links.",
+
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "honorscontract@example.com",
+            "data_collection_permissions":{
+                "required": ["none"]
+            }
+        }
+    },
+
+    "background": {
+        "scripts": ["background.js"]
+    },
+
+    "content_scripts": [
+        {
+            "matches": ["<all_urls>"],
+            "js": ["content.js"]
+        }
+    ]
+}
