@@ -53,6 +53,30 @@ document.addEventListener("pointerover", async (event) => {
         console.error("Domain lookup failed:", error);
     }
 
+    // Ask background.js to check the hovered URL with Google Safe Browsing.
+    let safeBrowsingResult = null;
+
+    try {
+        // Confirm that content.js is attempting to send the API request.
+        console.log("Sending Safe Browsing request:", url.href);
+
+        safeBrowsingResult = await browser.runtime.sendMessage({
+          type: "check-safe-browsing",
+          url: url.href
+        });
+
+        // Display the response received from background.js.
+        console.log("Safe Browsing response:", safeBrowsingResult);
+
+    } catch (error) {
+      console.error("Could not contact background script:", error);
+    }
+
+    // Ignore results if the pointer has moved to another link.
+    if (requestId !== hoverRequestId) {
+        return;
+    }
+
     // Ignore outdated responses if the pointer has moved.
     if (requestId !== hoverRequestId) {
         return;
@@ -64,6 +88,22 @@ document.addEventListener("pointerover", async (event) => {
         "\nPath: " + url.pathname +
         "\nRegistered domain: " +
         (registeredDomain ?? "Could not determine");
+
+    // Display the Google Safe Browsing result.
+    if (safeBrowsingResult?.error) {
+        popup.textContent += "\n\nGoogle Safe Browsing: Check failed" + "\nError: " + safeBrowsingResult.error;
+
+    } else if (safeBrowsingResult?.isThreat) {
+        popup.textContent += "\n\nWARNING: Google Safe Browsing detected a threat.";
+
+        // Display each threat classification returned by Google.
+        for (const threat of safeBrowsingResult.threats) {
+            popup.textContent += "\n- " + threat.threatTypes.join(", ");
+        }
+
+    } else if (safeBrowsingResult) {
+        popup.textContent += "\n\nGoogle Safe Browsing: No known threats found.";
+    }
 });
 
 document.addEventListener("pointerout", (event) => {

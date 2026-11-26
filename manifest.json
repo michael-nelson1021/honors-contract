@@ -8,7 +8,7 @@
 
     "browser_specific_settings": {
         "gecko": {
-            "id": "honorscontract@example.com",
+            "id": "honorscontract@unt.com",
             "data_collection_permissions":{
                 "required": ["none"]
             }
@@ -24,5 +24,9 @@
             "matches": ["<all_urls>"],
             "js": ["content.js"]
         }
+    ],
+
+    "host_permissions": [
+        "https://safebrowsing.googleapis.com/*"
     ]
 }
