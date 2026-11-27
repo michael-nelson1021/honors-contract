@@ -47,40 +47,6 @@ function skipField(bytes, offset, wireType) {
     }
 }
 
-
-// Decode Google's Duration message.
-function decodeDuration(bytes) {
-    let offset = 0;
-    const duration = { seconds: 0, nanos: 0 };
-
-    while (offset < bytes.length) {
-        const tag = readVarint(bytes, offset);
-        offset = tag.offset;
-
-        const field = Math.floor(tag.value / 8);
-        const wireType = tag.value % 8;
-
-        // Field 1 contains the number of seconds.
-        if (field === 1 && wireType === 0) {
-            const result = readVarint(bytes, offset);
-            duration.seconds = result.value;
-            offset = result.offset;
-
-        // Field 2 contains the fractional nanoseconds.
-        } else if (field === 2 && wireType === 0) {
-            const result = readVarint(bytes, offset);
-            duration.nanos = result.value;
-            offset = result.offset;
-
-        } else {
-            offset = skipField(bytes, offset, wireType);
-        }
-    }
-
-    return duration;
-}
-
-
 // Decode an individual ThreatUrl message.
 function decodeThreatUrl(bytes) {
     let offset = 0;
@@ -170,7 +136,6 @@ function decodeSafeBrowsingResponse(bytes) {
 
     const result = {
         threats: [],
-        cacheDuration: null
     };
 
     while (offset < bytes.length) {
@@ -195,23 +160,6 @@ function decodeSafeBrowsingResponse(bytes) {
 
             result.threats.push(
                 decodeThreatUrl(threatBytes)
-            );
-
-            offset = end;
-
-        // Field 2 contains the cache duration.
-        } else if (field === 2 && wireType === 2) {
-            const length = readVarint(bytes, offset);
-            offset = length.offset;
-
-            const end = offset + length.value;
-
-            if (end > bytes.length) {
-                throw new Error("Invalid cache duration.");
-            }
-
-            result.cacheDuration = decodeDuration(
-                bytes.subarray(offset, end)
             );
 
             offset = end;
@@ -252,7 +200,7 @@ browser.runtime.onMessage.addListener(async (message) => {
         // Confirm that the Safe Browsing message reached the background script.
         console.log("Received Safe Browsing request:", message.url);
 
-        const API_KEY = "AIzaSyB0ur2reRmED0ZwY0bztYMJ-6_L_BxEazw";
+        const API_KEY = "AIzaSyA87MSyErjrMrdzqIzdk2CM01PQ6bdV5eg";
 
         // Build the GET request URL and encode its query parameters.
         const endpoint = new URL(
@@ -301,7 +249,6 @@ browser.runtime.onMessage.addListener(async (message) => {
             return {
                 isThreat: threats.length > 0,
                 threats: threats,
-                cacheDuration: result.cacheDuration
             };
 
         } catch (error) {
