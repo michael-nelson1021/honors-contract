@@ -77,11 +77,6 @@ document.addEventListener("pointerover", async (event) => {
         return;
     }
 
-    // Ignore outdated responses if the pointer has moved.
-    if (requestId !== hoverRequestId) {
-        return;
-    }
-
     popup.textContent =
         "Full URL: " + url.href +
         "\nHostname: " + url.hostname +

@@ -230,40 +230,6 @@ function decodeSafeBrowsingResponse(bytes) {
 // Handle requests from content.js.
 browser.runtime.onMessage.addListener(async (message) => {
 
-    // Define the Protocol Buffers structure used by Safe Browsing v5.
-    const safeBrowsingSchema = `
-        syntax = "proto3";
-
-        package safe;
-
-        // Represents Google's cache duration.
-        message Duration {
-            int64 seconds = 1;
-            int32 nanos = 2;
-        }
-
-        // Google's possible threat classifications.
-        enum ThreatType {
-            THREAT_TYPE_UNSPECIFIED = 0;
-            MALWARE = 1;
-            SOCIAL_ENGINEERING = 2;
-            UNWANTED_SOFTWARE = 3;
-            POTENTIALLY_HARMFUL_APPLICATION = 4;
-        }
-
-        // Represents an individual URL identified as a threat.
-        message ThreatUrl {
-            string url = 1;
-            repeated ThreatType threat_types = 2;
-        }
-
-        // Represents the complete response from Google's URL Search API.
-        message SearchUrlsResponse {
-            repeated ThreatUrl threats = 1;
-            Duration cache_duration = 2;
-        }
-    `;
-
     // Handle registered-domain lookups.
     if (message.type === "get-registered-domain") {
         try {
@@ -287,7 +253,7 @@ browser.runtime.onMessage.addListener(async (message) => {
         // Confirm that the Safe Browsing message reached the background script.
         console.log("Received Safe Browsing request:", message.url);
 
-        const API_KEY = "AIzaSyBDWGQtYHMX7974yz7PdseqYbmmugqK_yI";
+        const API_KEY = "AIzaSyB0ur2reRmED0ZwY0bztYMJ-6_L_BxEazw";
 
         // Build the GET request URL and encode its query parameters.
         const endpoint = new URL(
