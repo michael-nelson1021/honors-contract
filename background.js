@@ -25,7 +25,6 @@ function readVarint(bytes, offset) {
     throw new Error("Unexpected end of varint.");
 }
 
-
 // Skip a field we don't need to interpret.
 function skipField(bytes, offset, wireType) {
     switch (wireType) {
@@ -236,7 +235,7 @@ browser.runtime.onMessage.addListener(async (message) => {
             console.log("Looking up hostname:", message.hostname);
 
             // Use Firefox's Public Suffix API to find the registered domain.
-            const result = browser.publicSuffix.getDomain(message.hostname);
+            const result = await browser.publicSuffix.getDomain(message.hostname);
 
             console.log("Registered domain result:", result);
             return result;

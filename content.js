@@ -26,8 +26,10 @@ Object.assign(popup.style, {
 
 document.body.appendChild(popup);
 
+// Tracks when hovered URL changes.
 let hoverRequestId = 0;
 
+// Executes when pointer is on a URL.
 document.addEventListener("pointerover", async (event) => {
     const link = event.target.closest("a[href]");
 
@@ -101,6 +103,7 @@ document.addEventListener("pointerover", async (event) => {
     }
 });
 
+// Detects when cursors moves off of URL.
 document.addEventListener("pointerout", (event) => {
     const link = event.target.closest("a[href]");
 
