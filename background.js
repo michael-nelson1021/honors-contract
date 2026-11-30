@@ -200,7 +200,7 @@ browser.runtime.onMessage.addListener(async (message) => {
         // Confirm that the Safe Browsing message reached the background script.
         console.log("Received Safe Browsing request:", message.url);
 
-        const API_KEY = "AIzaSyA87MSyErjrMrdzqIzdk2CM01PQ6bdV5eg";
+        const API_KEY = "API_KEY";
 
         // Build the GET request URL and encode its query parameters.
         const endpoint = new URL(
